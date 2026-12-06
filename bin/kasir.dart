@@ -1,4 +1,4 @@
-/// Aplikasi kasir console untuk toko oleh-oleh di Medan.
+// Aplikasi kasir console untuk toko oleh-oleh di Medan.
 import 'dart:io';
 
 /// Data produk di katalog.
@@ -24,13 +24,15 @@ void main() {
   }
 
   final hasil = parsePesanan(input);
-  for (final alasan in hasil.ditolak) {
-    print('Ditolak: $alasan');
-  }
   if (hasil.diterima.isEmpty) {
+    for (final alasan in hasil.ditolak) {
+      print('Ditolak: $alasan');
+    }
     print('Tidak ada pesanan valid.');
     return;
   }
+  final rincian = hitungTotal(hasil.diterima);
+  cetakStruk(rincian, hasil.ditolak);
 }
 
 /// Memisahkan pesanan valid dari item yang format atau datanya salah.
@@ -64,6 +66,63 @@ HasilParsing parsePesanan(String input) {
     diterima.add((kode: kode, produk: produk, jumlah: jumlah));
   }
   return (diterima: diterima, ditolak: ditolak);
+}
+
+/// Menghitung subtotal tiap baris, total, diskon, dan jumlah bayar.
+({List<({BarisPesanan baris, int subtotal})> item, int total, int diskon})
+hitungTotal(List<BarisPesanan> pesanan) {
+  final item = pesanan
+      .map(
+        (baris) => (baris: baris, subtotal: baris.produk.harga * baris.jumlah),
+      )
+      .toList();
+  final total = item.fold<int>(
+    0,
+    (akumulasi, baris) => akumulasi + baris.subtotal,
+  );
+  final diskon = total >= 100000 ? total * 10 ~/ 100 : 0;
+  return (item: item, total: total, diskon: diskon);
+}
+
+/// Mencetak struk belanja beserta kategori dan catatan item ditolak.
+void cetakStruk(
+  ({List<({BarisPesanan baris, int subtotal})> item, int total, int diskon})
+  rincian,
+  List<String> ditolak,
+) {
+  final kategori = <String>{};
+  print('\n========== TOKO OLEH-OLEH MEDAN ==========');
+  print(
+    '${'Nama'.padRight(25)}${'Qty'.padLeft(5)}'
+    '${'Harga'.padLeft(14)}${'Subtotal'.padLeft(14)}',
+  );
+  print('-' * 58);
+  for (final baris in rincian.item) {
+    final produk = baris.baris.produk;
+    kategori.add(produk.kategori);
+    print(
+      '${produk.nama.padRight(25)}'
+      '${baris.baris.jumlah.toString().padLeft(5)}'
+      '${rupiah(produk.harga).padLeft(14)}'
+      '${rupiah(baris.subtotal).padLeft(14)}',
+    );
+  }
+  print('-' * 58);
+  print('Total        : ${rupiah(rincian.total)}');
+  if (rincian.diskon > 0) {
+    print('Diskon (10%) : -${rupiah(rincian.diskon)}');
+  } else {
+    print('Diskon       : ${rupiah(0)}');
+  }
+  print('Jumlah bayar : ${rupiah(rincian.total - rincian.diskon)}');
+  print('Kategori     : ${kategori.join(', ')}');
+  if (ditolak.isNotEmpty) {
+    print('\nItem ditolak:');
+    for (final alasan in ditolak) {
+      print('- $alasan');
+    }
+  }
+  print('==========================================');
 }
 
 /// Menampilkan semua produk dalam tabel yang rata.
