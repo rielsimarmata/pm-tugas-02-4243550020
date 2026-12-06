@@ -3,6 +3,8 @@ import 'dart:io';
 
 /// Data produk di katalog.
 typedef Produk = ({String nama, String kategori, int harga});
+typedef BarisPesanan = ({String kode, Produk produk, int jumlah});
+typedef HasilParsing = ({List<BarisPesanan> diterima, List<String> ditolak});
 
 final Map<String, Produk> katalog = {
   'P01': (nama: 'Kopi Sidikalang 250 g', kategori: 'Kopi', harga: 45000),
@@ -16,10 +18,52 @@ void main() {
   tampilkanKatalog();
   stdout.write('\nMasukkan pesanan (contoh P01x2, P03x1): ');
   final input = stdin.readLineSync() ?? '';
-  // Tahap parsing pesanan ditambahkan setelah katalog siap.
   if (input.trim().isEmpty) {
     print('Pesanan kosong. Silakan jalankan kembali jika ingin berbelanja.');
+    return;
   }
+
+  final hasil = parsePesanan(input);
+  for (final alasan in hasil.ditolak) {
+    print('Ditolak: $alasan');
+  }
+  if (hasil.diterima.isEmpty) {
+    print('Tidak ada pesanan valid.');
+    return;
+  }
+}
+
+/// Memisahkan pesanan valid dari item yang format atau datanya salah.
+HasilParsing parsePesanan(String input) {
+  final diterima = <BarisPesanan>[];
+  final ditolak = <String>[];
+  for (final item in input.split(',')) {
+    final teks = item.trim();
+    final bagian = teks.split(RegExp('[xX]'));
+    if (bagian.length != 2 || bagian[0].trim().isEmpty) {
+      ditolak.add('"$teks": format tidak valid; gunakan kodexjumlah.');
+      continue;
+    }
+
+    final kode = bagian[0].trim().toUpperCase();
+    final produk = katalog[kode];
+    if (produk == null) {
+      ditolak.add('"$teks": kode produk "$kode" tidak ditemukan.');
+      continue;
+    }
+
+    final jumlah = int.tryParse(bagian[1].trim());
+    if (jumlah == null) {
+      ditolak.add('"$teks": jumlah harus berupa angka.');
+      continue;
+    }
+    if (jumlah <= 0) {
+      ditolak.add('"$teks": jumlah harus lebih dari 0.');
+      continue;
+    }
+    diterima.add((kode: kode, produk: produk, jumlah: jumlah));
+  }
+  return (diterima: diterima, ditolak: ditolak);
 }
 
 /// Menampilkan semua produk dalam tabel yang rata.
