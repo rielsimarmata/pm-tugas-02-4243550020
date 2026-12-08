@@ -63,16 +63,23 @@ Item ditolak:
 ==========================================
 ```
 
-## Penjelasan (kerangka untuk diisi sendiri)
+## Penjelasan
 
-- Perbedaan `var`, `final`, dan `const`: lihat [baris 130–134](bin/kasir.dart#L130) dan [baris 155–158](bin/kasir.dart#L155). **TODO: tulis ulang dengan kata-kata sendiri, 100-200 kata.**
-- Null safety pada masukan `stdin.readLineSync() ?? ''`: lihat [baris 20](bin/kasir.dart#L20). **TODO: tulis ulang dengan kata-kata sendiri, 100-200 kata.**
-- Validasi angka dengan `int.tryParse`: lihat [baris 57–60](bin/kasir.dart#L57). **TODO: tulis ulang dengan kata-kata sendiri, 100-200 kata.**
-- Hasil nullable `katalog[kode]` dan null check sebelum dipakai: lihat [baris 51–55](bin/kasir.dart#L51). **TODO: tulis ulang dengan kata-kata sendiri, 100-200 kata.**
+var, final, dan const sama-sama menyimpan nilai, bedanya ada di kapan nilainya ditetapkan. var boleh diubah kapan saja. final hanya diisi sekali saat program berjalan, misalnya pesanan yang diketik pengguna di baris 20. const nilainya sudah pasti sejak kode ditulis. Di program ini saya lebih sering memakai final karena nilainya tidak berubah setelah diisi.
+
+Null safety mencegah crash karena compiler memaksa saya menangani nilai yang bisa kosong. stdin.readLineSync() bertipe String?, jadi saya tambahkan ?? '' di baris 20. Jumlah pesanan diubah dengan int.tryParse di baris 57; kalau bukan angka hasilnya null, bukan error, sehingga item itu masuk daftar ditolak. Hasil katalog[kode] di baris 51 juga bisa null, jadi dicek dulu di baris 52 sebelum dipakai. Karena itu kode yang tidak ada, seperti P99, tidak membuat program berhenti.
 
 ## Pernyataan penggunaan AI
 
-Kode program dan kerangka README ini dibuat dengan bantuan AI coding agent. **TODO: tambahkan apa yang saya pelajari dan pengalaman saya sendiri setelah memahami serta mencoba program.**
+Saya menggunakan AI coding agent untuk membuat kerangka proyek, kode bin/kasir.dart, dan kerangka README. Setelah itu saya membaca kodenya, menjalankannya sendiri, dan mengambil tangkapan layar. Draf penjelasan juga dibuat dengan bantuan AI, kemudian saya baca, pahami, dan sesuaikan sendiri.
+
+### Yang saya pelajari
+
+- final dipakai sebagai pilihan utama, const untuk nilai yang sudah pasti sejak kode ditulis.
+- int.tryParse lebih aman untuk input pengguna karena hasilnya null, bukan error.
+- Hasil akses Map selalu nullable, jadi harus dicek dulu sebelum dipakai.
+- where, map, dan fold berguna untuk memfilter dan menghitung data koleksi.
+- dart format dan dart analyze dijalankan sebelum commit supaya kode rapi.
 
 ## Hasil analisis
 
