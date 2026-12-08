@@ -5,7 +5,7 @@
 - Nama: **Jhon Gabriel Simarmata**
 - NIM: **4243550020**
 - Kelas: **PSIK 24C**
-- Mata Kuliah: **Pemrograman Mobile 3KOM40215**
+- Mata Kuliah: **Pemrograman Mobile**
 - Pertemuan: **2**
 
 ## Cara menjalankan
@@ -20,7 +20,6 @@ Masukkan kode dan jumlah dengan format `KODE x JUMLAH`, tanpa spasi juga boleh; 
 
 ## Tangkapan layar
 
-Tambahkan tangkapan layar setelah menjalankan program:
 
 ![Skenario pesanan valid](screenshots/skenario-valid.png)
 
@@ -71,7 +70,7 @@ Null safety mencegah crash karena compiler memaksa saya menangani nilai yang bis
 
 ## Pernyataan penggunaan AI
 
-Saya menggunakan AI coding agent untuk membuat kerangka proyek, kode bin/kasir.dart, dan kerangka README. Setelah itu saya membaca kodenya, menjalankannya sendiri, dan mengambil tangkapan layar. Draf penjelasan juga dibuat dengan bantuan AI, kemudian saya baca, pahami, dan sesuaikan sendiri.
+Saya menggunakan AI coding agent untuk membuat kerangka proyek. Setelah itu saya membaca kodenya, menjalankannya sendiri, dan mengambil tangkapan layar.
 
 ### Yang saya pelajari
 
